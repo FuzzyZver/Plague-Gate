@@ -17,10 +17,21 @@ public class EcsInclude : MonoBehaviour
 
         _systems
             //Add (new ...
-            // Система, которая СОЗДАЁТ одно-кадровое событие, должна стоять раньше той, что его читает.
             .Add(new InitSystem())
+            .Add(new InputSystem())
+            .Add(new CameraTrachingSystem())
+            .Add(new RaceSystem())
+            .Add(new TravelerGenerationSystem())
+            .Add(new ManagingTravelersSystem())
+            .Add(new MoveCharactersSystem())
 
             //OneFrame<..
+            .OneFrame<TravelerGenerateEvent>()
+            .OneFrame<NextTravelerEvent>()
+            .OneFrame<MoveToPointEvent>()
+            .OneFrame<LeftInputEvent>()
+            .OneFrame<RightInputEvent>()
+            .OneFrame<ArrivedEvent>()
 
             .Inject(_world)
             .Inject(_gameConfig)

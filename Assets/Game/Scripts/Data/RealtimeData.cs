@@ -1,4 +1,5 @@
 using UnityEngine;
+using Leopotam.Ecs;
 
 /// <summary>
 /// Состояние рантайма (настройки, прогресс между забегами).
@@ -6,5 +7,20 @@ using UnityEngine;
 /// </summary>
 public class RealtimeData
 {
+    public EcsEntity RaceEntity;
 
+    //Race params
+
+    public DayPhase DayPhase;
+    public ScreenId ScreenId;
+    public GameOverReason GameOverReason;
+
+    //World params
+    public Season Season;
+    public Weather Weather;
+    public DayLight DayLight;
+    public RatLevel RatLevel;
+
+    //Camera
+    public int WindowIndex;
 }
