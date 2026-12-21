@@ -2,6 +2,7 @@
 
 public enum DocumentType
 {
+    None,               //Нету документа
     TravelPass,         // подорожная грамота с печатью
     BirthRecord,        // выписка из церковной книги
     HealthCertificate   // справка о здоровье (fede di sanità)
@@ -11,14 +12,13 @@ public enum DocumentType
 /// поэтому сверка сводится к сравнению значений по ключу.</summary>
 public enum DocField
 {
-    Name,
-    Patronymic,
-    Byname,             // прозвище / родовое имя
+    FirstName,
+    LastName,
     Gender,
     BirthYear,
     Occupation,
-    HomeVillage,
-    ChurchDistrict,
+    District,
+    Settlement,
     Parish,
     Purpose,            // цель прихода
     IssuedBy,

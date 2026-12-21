@@ -15,3 +15,5 @@ MonoBehaviour:
   InputConfig: {fileID: 11400000, guid: 6a203f8dc5923f94e898092fd688c98f, type: 2}
   CameraConfig: {fileID: 11400000, guid: a515bc6f29df2bb4ab052cc9f633cbd5, type: 2}
   TravelersConfig: {fileID: 11400000, guid: 0582b5d607c69d145b034c78d10bcd16, type: 2}
+  DiseasesConfig: {fileID: 11400000, guid: 7c685b47b959dcc4d8715b6dbf151f75, type: 2}
+  DocumentsConfig: {fileID: 11400000, guid: 2f724539511233e44be5efad8a8332d7, type: 2}

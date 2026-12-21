@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcf5b595da7e0954c97e8a9998021048, type: 3}
+  m_Name: DocumentsConfig
+  m_EditorClassIdentifier: Assembly-CSharp::DocumentsConfig
+  DocumentChance:
+  - Type: 1
+    Fields: 0000000001000000030000000500000006000000090000000a0000000b0000000c000000
+    HaveChance: 0.9
+    ForgeryChance: 0.2
+  - Type: 2
+    Fields: 000000000100000003000000040000000600000007000000080000000a000000
+    HaveChance: 0.8
+    ForgeryChance: 0.15
+  - Type: 3
+    Fields: 0000000001000000060000000a0000000b0000000c000000
+    HaveChance: 0.6
+    ForgeryChance: 0.2
+  AllowedForgeries: 
+  CurrentYear: 1740
+  TravelPassValidYearsMin: 1
+  TravelPassValidYearsMax: 3
+  HealthCertificateValidYears: 1
+  MaleLabel: "\u041C\u0443\u0436."
+  FemaleLabel: "\u0416\u0435\u043D."
+  Purposes:
+  - "\u0422\u043E\u0440\u0433\u043E\u0432\u043B\u044F \u043D\u0430 \u0440\u044B\u043D\u043A\u0430\u0445
+    \u0441\u0442\u043E\u043B\u0438\u0446\u044B"
+  - "\u041F\u043E\u043A\u043B\u043E\u043D\u0435\u043D\u0438\u0435 \u0441\u043E\u0431\u043E\u0440\u0443
+    \u041F\u044F\u0442\u0438"
+  - "\u041F\u043E\u0438\u0441\u043A \u0437\u0430\u0440\u0430\u0431\u043E\u0442\u043A\u0430"
+  - "\u041A \u0440\u043E\u0434\u043D\u0435 \u0432 \u0441\u0442\u043E\u043B\u0438\u0446\u0435"
+  - "\u0421\u043B\u0443\u0436\u0431\u0430 \u0410\u043D\u0442\u0440\u0430\u043D\u0441\u0444\u0435\u043B\u044E"
+  - "\u0411\u0435\u0433\u0441\u0442\u0432\u043E \u043E\u0442 \u0433\u043E\u043B\u043E\u0434\u0430"
+  - "\u0421\u043F\u043B\u0430\u0432 \u0442\u043E\u0432\u0430\u0440\u043E\u0432 \u043F\u043E
+    \u0425\u0430\u043E"
+  - "\u0423\u0447\u0435\u043D\u0438\u0435 \u0432 \u0440\u0435\u043C\u0435\u0441\u043B\u0435\u043D\u043D\u043E\u0439
+    \u0433\u0438\u043B\u044C\u0434\u0438\u0438"
+  - "\u041F\u0440\u043E\u0448\u0435\u043D\u0438\u0435 \u043A\u043E \u0412\u0442\u043E\u0440\u043E\u043C\u0443
+    \u0421\u043E\u0431\u0440\u0430\u043D\u0438\u044E"
+  TravelPassIssuers:
+  - "\u0421\u043E\u0432\u0435\u0442 \u0433\u043E\u0440\u043E\u0434\u0430, {0}"
+  - "\u041A\u0430\u043D\u0446\u0435\u043B\u044F\u0440\u0438\u044F \u043D\u0430\u043C\u0435\u0441\u0442\u043D\u0438\u043A\u0430,
+    {0}"
+  - "\u0420\u0430\u0442\u0443\u0448\u0430, {0}"
+  BirthRecordIssuers:
+  - "\u041F\u0438\u0441\u0430\u0440\u044C \u043F\u0440\u0438\u0445\u043E\u0434\u0430
+    \u041F\u044F\u0442\u0438, {0}"
+  - "\u041D\u0430\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C \u0447\u0430\u0441\u043E\u0432\u043D\u0438
+    \u041F\u044F\u0442\u0438, {0}"
+  ParishFormat: "\u041F\u0440\u0438\u0445\u043E\u0434 \u041F\u044F\u0442\u0438, {0}"
+  HealthCertificateIssuers:
+  - "\u041B\u0435\u043A\u0430\u0440\u044C-\u0433\u0440\u0443\u0434\u0430\u043D, {0}"
+  - "\u041B\u0435\u043A\u0430\u0440\u0441\u043A\u0430\u044F \u043F\u0430\u043B\u0430\u0442\u0430,
+    {0}"
