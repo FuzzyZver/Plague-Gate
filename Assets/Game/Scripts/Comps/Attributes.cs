@@ -19,14 +19,21 @@ public struct TravelerComponent
     public BodyMark BodyMark;
 }
 
-public struct HealthComponent
+public struct HealthComponent : IEcsAutoReset<HealthComponent>
 {
     public Disease Disease;
     public DiseaseStage DiseaseStage;
     public Condition Condition;
     public Dictionary<Symptom, BodyZone> Symptoms;
-    //В зависимоста от сложности надо будет в new...(count)задачать количество сиптомов. Так например в начале их может быть много, а к концу меньше.
     public UrineColor UrineColor;
+
+    public void AutoReset(ref HealthComponent comp)
+    {
+        var symptoms = comp.Symptoms ?? new Dictionary<Symptom, BodyZone>();
+        symptoms.Clear();
+        comp = default;
+        comp.Symptoms = symptoms;
+    }
 }
 
 public struct TravelerPassComponent : IEcsAutoReset<TravelerPassComponent>

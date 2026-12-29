@@ -13,7 +13,150 @@ MonoBehaviour:
   m_Name: DiseasesConfig
   m_EditorClassIdentifier: Assembly-CSharp::DiseasesConfig
   SickChance: 0.4
-  ConditionChance: 0
-  SymptomsPerDay: 
-  Diseases: []
-  Conditions: []
+  ConditionChance: 0.55
+  SymptomsPerDay: 03000000030000000300000002000000
+  Symptoms:
+  - Symptom: 0
+    Zones: 0c0000000a000000
+    Detection: 3
+  - Symptom: 1
+    Zones: 050000000b000000
+    Detection: 3
+  - Symptom: 2
+    Zones: 09000000
+    Detection: 0
+  - Symptom: 3
+    Zones: 01000000
+    Detection: 0
+  - Symptom: 4
+    Zones: 00000000
+    Detection: 1
+  - Symptom: 5
+    Zones: 03000000
+    Detection: 0
+  - Symptom: 6
+    Zones: 02000000
+    Detection: 0
+  - Symptom: 7
+    Zones: 09000000
+    Detection: 0
+  - Symptom: 8
+    Zones: 0a0000000c000000
+    Detection: 8
+  - Symptom: 9
+    Zones: 080000000600000007000000
+    Detection: 2
+  - Symptom: 10
+    Zones: 01000000
+    Detection: 0
+  - Symptom: 11
+    Zones: 09000000
+    Detection: 0
+  - Symptom: 12
+    Zones: 04000000
+    Detection: 7
+  - Symptom: 13
+    Zones: 0a0000000c0000000600000007000000
+    Detection: 3
+  - Symptom: 14
+    Zones: 01000000
+    Detection: 0
+  - Symptom: 15
+    Zones: 080000000c000000
+    Detection: 8
+  - Symptom: 16
+    Zones: 00000000
+    Detection: 8
+  - Symptom: 17
+    Zones: 0400000009000000
+    Detection: 5
+  - Symptom: 18
+    Zones: 03000000
+    Detection: 7
+  - Symptom: 19
+    Zones: 03000000
+    Detection: 4
+  - Symptom: 20
+    Zones: 02000000
+    Detection: 0
+  - Symptom: 21
+    Zones: 0c0000000a000000
+    Detection: 8
+  Diseases:
+  - Disease: 1
+    Weight: 44
+    UnlockDay: 1
+    Stages:
+    - Stage: 1
+      Weight: 60
+      OtherSymptoms: 0000000001000000110000001200000015000000
+      UrineColor: 2
+    - Stage: 2
+      Weight: 40
+      OtherSymptoms: 010000000200000003000000040000001100000010000000
+      UrineColor: 3
+  - Disease: 2
+    Weight: 34
+    UnlockDay: 1
+    Stages:
+    - Stage: 1
+      Weight: 60
+      OtherSymptoms: 0500000006000000070000000800000015000000
+      UrineColor: 2
+    - Stage: 2
+      Weight: 40
+      OtherSymptoms: 050000000600000007000000080000001100000015000000
+      UrineColor: 4
+  - Disease: 3
+    Weight: 20
+    UnlockDay: 3
+    Stages:
+    - Stage: 1
+      Weight: 65
+      OtherSymptoms: 090000000a0000000c00000015000000
+      UrineColor: 1
+    - Stage: 2
+      Weight: 35
+      OtherSymptoms: 090000000a0000000b0000000c000000
+      UrineColor: 5
+  - Disease: 4
+    Weight: 25
+    UnlockDay: 2
+    Stages:
+    - Stage: 1
+      Weight: 40
+      OtherSymptoms: 0d000000110000001200000015000000
+      UrineColor: 2
+    - Stage: 2
+      Weight: 40
+      OtherSymptoms: 0d000000110000001000000015000000
+      UrineColor: 3
+    - Stage: 3
+      Weight: 20
+      OtherSymptoms: 0e000000
+      UrineColor: 0
+  - Disease: 5
+    Weight: 22
+    UnlockDay: 1
+    Stages:
+    - Stage: 1
+      Weight: 55
+      OtherSymptoms: 080000000f0000001500000010000000
+      UrineColor: 1
+    - Stage: 2
+      Weight: 45
+      OtherSymptoms: 020000000f0000000800000010000000
+      UrineColor: 3
+  Conditions:
+  - Condition: 1
+    Weight: 56
+    Symptoms: 060000001500000005000000
+    UrineColor: 1
+  - Condition: 2
+    Weight: 26
+    Symptoms: 15000000060000000c000000
+    UrineColor: 2
+  - Condition: 3
+    Weight: 18
+    Symptoms: 130000001500000014000000
+    UrineColor: 1

@@ -11,6 +11,7 @@ public class RealtimeData
 
     //Race params
 
+    public int CurrentDay;
     public DayPhase DayPhase;
     public ScreenId ScreenId;
     public GameOverReason GameOverReason;

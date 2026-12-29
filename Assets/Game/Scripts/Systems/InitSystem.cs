@@ -8,6 +8,7 @@ public class InitSystem : Injects, IEcsPreInitSystem
         RealtimeData.RaceEntity = EcsWorld.NewEntity();
         RealtimeData.RaceEntity.Get<RunFlag>();
 
+        RealtimeData.CurrentDay = 1;
         RealtimeData.DayPhase = DayPhase.Morning;
         RealtimeData.ScreenId = ScreenId.None;
         RealtimeData.GameOverReason = GameOverReason.None;

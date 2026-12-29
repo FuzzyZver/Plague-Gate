@@ -22,6 +22,7 @@ public class EcsInclude : MonoBehaviour
             .Add(new CameraTrachingSystem())
             .Add(new RaceSystem())
             .Add(new TravelerGenerationSystem())
+            .Add(new HealthTravelerGenerationSystem())
             .Add(new ManagingTravelersSystem())
             .Add(new MoveCharactersSystem())
 

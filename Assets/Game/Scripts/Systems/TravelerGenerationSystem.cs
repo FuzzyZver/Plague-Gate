@@ -9,18 +9,20 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
     private DocumentsConfig _documentsConfig;
     private readonly List<DocField> _fieldBuffer = new List<DocField>();
     private int _validYears;
+    private int _seed;
 
     public void Init()
     {
         _travelersConfig = GameConfig.TravelersConfig;
         _documentsConfig = GameConfig.DocumentsConfig;
+        _seed = GameConfig.CommonConfig.Seed;
     }
 
     public void Run()
     {
         foreach(var i in _travelerGenerateEventFilter)
         {
-            var rng = new System.Random(111111);
+            var rng = new System.Random(_seed);
             int travelerCount = GameConfig.TravelersConfig.TravelersPerDay;
             for(int j = 0; j < travelerCount; j++)
             {
