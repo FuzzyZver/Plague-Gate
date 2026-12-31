@@ -33,7 +33,7 @@ public class MoveCharactersSystem : Injects, IEcsRunSystem
                 var entity = _movingFilter.GetEntity(i);
                 entity.Del<MoveTargetComponent>();
                 entity.Del<MoveFlag>();
-                entity.Get<ArrivedEvent>();
+                EcsWorld.NewEntity().Get<ArrivedEvent>().Character = entity;
             }
         }
     }

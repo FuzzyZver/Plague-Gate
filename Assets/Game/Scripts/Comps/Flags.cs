@@ -41,3 +41,4 @@ public struct DoctorInfectedFlag { }
 public struct PhaseLockFlag { }     // фазу нельзя двигать, пока игрок не разобрался
 public struct GateClosedFlag { }    // прозвонил вечерний колокол
 public struct RunOverFlag { }
+public struct InspectionModeFlag { } //включен режим проверки

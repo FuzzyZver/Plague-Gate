@@ -53,23 +53,23 @@ public class TravelersConfig : ScriptableObject
 
     public DistrictEntry[] Districts =
     {
-        new DistrictEntry { District = "Захолмовье", Settlements = new[] { "Фир" } },
-        new DistrictEntry { District = "Лихолесье", Settlements = new[] { "Переправск", "Фолан", "Далбур", "Трейт", "Милораль", "Злиефвинг" } },
-        new DistrictEntry { District = "Сулапхолфаст", Settlements = new[] { "Иохегэнд", "Елоувел" } },
-        new DistrictEntry { District = "Азлеалфаст", Settlements = new[] { "Тазласо", "Клаоувэйр", "Рате" } },
-        new DistrictEntry { District = "Брансе", Settlements = new[] { "Аумауфиа", "Влиавэнси", "Клард", "Аджадена", "Клеазертон", "Сонфорл" } },
-        new DistrictEntry { District = "Теплофенд", Settlements = new[] { "Теплофенд", "Теплый бергер", "Фоукфенд" } },
-        new DistrictEntry { District = "Аплауфаст-Аеброрвер", Settlements = new[] { "Аистиакстол", "Дреоурора" } },
-        new DistrictEntry { District = "Бовер", Settlements = new[] { "Беит", "Блилзэнс" } },
-        new DistrictEntry { District = "Аетриамор", Settlements = new[] { "Блавайн" } },
-        new DistrictEntry { District = "Апецестер", Settlements = new[] { "Стровер", "Дривиль", "Глаплард", "Аутевайн", "Епреоган" } },
-        new DistrictEntry { District = "Треим", Settlements = new[] { "Меадрате", "Хеахоре" } },
-        new DistrictEntry { District = "Глеим", Settlements = new[] { "Налхоре", "Кровер" } },
-        new DistrictEntry { District = "Фледо", Settlements = new[] { "Ацовер", "Фреувер", "Велей", "Флаевайн", "Шул", "Чеслех", "Авоепелес" } },
-        new DistrictEntry { District = "Атрисмонт", Settlements = new[] { "Дертоувер", "Шебёрн", "Циелвер", "Ивлимбёрн", "Чехлф" } },
-        new DistrictEntry { District = "Плеапориае", Settlements = new[] { "Злоувер", "Блаофдейл", "Брантбёрн", "Акеодхам", "Оикрусбёрн" } },
-        new DistrictEntry { District = "Блориа", Settlements = new[] { "Ашубёрн", "Нэлп", "Жех", "Ивлордейл" } },
-        new DistrictEntry { District = "Ксанд", Settlements = new[] { "Великий Переход" } }
+        new DistrictEntry { District = "Захолмовье", CrestId = CrestId.Zakholmovye, Settlements = new[] { "Фир" } },
+        new DistrictEntry { District = "Лихолесье", CrestId = CrestId.Likholesye, Settlements = new[] { "Переправск", "Фолан", "Далбур", "Трейт", "Милораль", "Злиефвинг" } },
+        new DistrictEntry { District = "Сулапхолфаст", CrestId = CrestId.Sulapkholfast, Settlements = new[] { "Иохегэнд", "Елоувел" } },
+        new DistrictEntry { District = "Азлеалфаст", CrestId = CrestId.Azlealfast, Settlements = new[] { "Тазласо", "Клаоувэйр", "Рате" } },
+        new DistrictEntry { District = "Брансе", CrestId = CrestId.Branse, Settlements = new[] { "Аумауфиа", "Влиавэнси", "Клард", "Аджадена", "Клеазертон", "Сонфорл" } },
+        new DistrictEntry { District = "Теплофенд", CrestId = CrestId.Teplofend, Settlements = new[] { "Теплофенд", "Теплый бергер", "Фоукфенд" } },
+        new DistrictEntry { District = "Аплауфаст-Аеброрвер", CrestId = CrestId.AplaufastAebrorver, Settlements = new[] { "Аистиакстол", "Дреоурора" } },
+        new DistrictEntry { District = "Бовер", CrestId = CrestId.Bover, Settlements = new[] { "Беит", "Блилзэнс" } },
+        new DistrictEntry { District = "Аетриамор", CrestId = CrestId.Aetriamor, Settlements = new[] { "Блавайн" } },
+        new DistrictEntry { District = "Апецестер", CrestId = CrestId.Apetsester, Settlements = new[] { "Стровер", "Дривиль", "Глаплард", "Аутевайн", "Епреоган" } },
+        new DistrictEntry { District = "Треим", CrestId = CrestId.Treim, Settlements = new[] { "Меадрате", "Хеахоре" } },
+        new DistrictEntry { District = "Глеим", CrestId = CrestId.Gleim, Settlements = new[] { "Налхоре", "Кровер" } },
+        new DistrictEntry { District = "Фледо", CrestId = CrestId.Fledo, Settlements = new[] { "Ацовер", "Фреувер", "Велей", "Флаевайн", "Шул", "Чеслех", "Авоепелес" } },
+        new DistrictEntry { District = "Атрисмонт", CrestId = CrestId.Atrismont, Settlements = new[] { "Дертоувер", "Шебёрн", "Циелвер", "Ивлимбёрн", "Чехлф" } },
+        new DistrictEntry { District = "Плеапориае", CrestId = CrestId.Pleaporiae, Settlements = new[] { "Злоувер", "Блаофдейл", "Брантбёрн", "Акеодхам", "Оикрусбёрн" } },
+        new DistrictEntry { District = "Блориа", CrestId = CrestId.Bloria, Settlements = new[] { "Ашубёрн", "Нэлп", "Жех", "Ивлордейл" } },
+        new DistrictEntry { District = "Ксанд", CrestId = CrestId.Ksand, Settlements = new[] { "Великий Переход" } }
     };
 
     public int MinAge = 14;
@@ -99,5 +99,6 @@ public struct OccupationEntry
 public struct DistrictEntry
 {
     public string District;
+    public CrestId CrestId;
     public string[] Settlements;
 }

@@ -18,5 +18,23 @@ public class InitSystem : Injects, IEcsPreInitSystem
         RealtimeData.RatLevel = RatLevel.None;
 
         SceneData.CallView.Init(EcsWorld);
+
+        //Init Documents
+        var docScreen = UI.DocumentsScreen;
+        docScreen.TravelPassView.Init(EcsWorld);
+        docScreen.BirthRecordView.Init(EcsWorld);
+        docScreen.HealthCertificateView.Init(EcsWorld);
+        foreach (InspectionFieldView inspectionFieldView in docScreen.TravelPassView.Fields)
+        {
+            inspectionFieldView.Init(EcsWorld);
+        }
+        foreach (InspectionFieldView inspectionFieldView in docScreen.BirthRecordView.Fields)
+        {
+            inspectionFieldView.Init(EcsWorld);
+        }
+        foreach (InspectionFieldView inspectionFieldView in docScreen.HealthCertificateView.Fields)
+        {
+            inspectionFieldView.Init(EcsWorld);
+        }
     }
 }

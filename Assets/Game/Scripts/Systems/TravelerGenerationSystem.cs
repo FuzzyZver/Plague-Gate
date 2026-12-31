@@ -98,8 +98,13 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
 
             ForgeryType forgeryType = ForgeryType.None;
             DocField forgedField = default;
+            var heraldry = new DocumentHeraldry
+            {
+                ArmsId = System.Array.IndexOf(entry.Fields, DocField.CoatOfArms) >= 0 ? districtEntry.CrestId : CrestId.None,
+                SealId = System.Array.IndexOf(entry.Fields, DocField.Seal) >= 0 ? districtEntry.CrestId : CrestId.None
+            };
             if (rng.NextDouble() < entry.ForgeryChance)
-                forgeryType = PickForgery(entry.Fields, rng, out forgedField);
+                forgeryType = PickForgery(entry.Fields, rng, ref heraldry, out forgedField);
 
             switch (entry.Type)
             {
@@ -108,18 +113,21 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
                     SetDocData(entry, docInfo, travelPass.DocFields, forgeryType, forgedField, gender, rng);
                     travelPass.ForgeryType = forgeryType;
                     travelPass.ForgedField = forgedField;
+                    travelPass.Heraldry = heraldry;
                     break;
                 case DocumentType.BirthRecord:
                     ref var birthRecord = ref travelerEntity.Get<BirthRecordComponent>();
                     SetDocData(entry, docInfo, birthRecord.DocFields, forgeryType, forgedField, gender, rng);
                     birthRecord.ForgeryType = forgeryType;
                     birthRecord.ForgedField = forgedField;
+                    birthRecord.Heraldry = heraldry;
                     break;
                 case DocumentType.HealthCertificate:
                     ref var healthCertificate = ref travelerEntity.Get<HealthCertificateComponent>();
                     SetDocData(entry, docInfo, healthCertificate.DocFields, forgeryType, forgedField, gender, rng);
                     healthCertificate.ForgeryType = forgeryType;
                     healthCertificate.ForgedField = forgedField;
+                    healthCertificate.Heraldry = heraldry;
                     break;
             }
         }
@@ -132,13 +140,22 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
     {
         foreach (DocField docField in entry.Fields)
         {
+            if (docField == DocField.CoatOfArms || docField == DocField.Seal) continue;
             if (docInfo.TryGetValue(docField, out string value))
                 target[docField] = value;
             else
                 target[docField] = GetDocValue(entry.Type, docField, docInfo, target, rng);
         }
 
-        if (forgeryType != ForgeryType.None)
+        if (forgeryType == ForgeryType.OldSealOnNewParchment)
+        {
+            // Keep the original validity period when the parchment is newly issued.
+            target[DocField.IssueDate] = _documentsConfig.CurrentYear.ToString();
+            if (target.ContainsKey(DocField.ValidUntil))
+                target[DocField.ValidUntil] = (_documentsConfig.CurrentYear + _validYears).ToString();
+        }
+
+        if (forgeryType != ForgeryType.None && forgedField != DocField.CoatOfArms && forgedField != DocField.Seal)
             target[forgedField] = GetFakeValue(forgedField, target[forgedField], gender, rng);
     }
 
@@ -179,7 +196,7 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
         }
     }
 
-    private ForgeryType PickForgery(DocField[] docFields, System.Random rng, out DocField forgedField)
+    private ForgeryType PickForgery(DocField[] docFields, System.Random rng, ref DocumentHeraldry heraldry, out DocField forgedField)
     {
         forgedField = default;
         ForgeryType[] allowed = _documentsConfig.AllowedForgeries;
@@ -189,8 +206,12 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
         for (int k = 0; k < allowed.Length; k++)
         {
             ForgeryType forgeryType = allowed[(start + k) % allowed.Length];
-            if (TryGetForgedField(forgeryType, docFields, rng, out forgedField))
-                return forgeryType;
+            if (!TryGetForgedField(forgeryType, docFields, rng, out var field)) continue;
+            if ((field == DocField.CoatOfArms || field == DocField.Seal) &&
+                !TryForgeMark(forgeryType, rng, ref heraldry)) continue;
+
+            forgedField = field;
+            return forgeryType;
         }
         return ForgeryType.None;
     }
@@ -216,13 +237,18 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
             case ForgeryType.Expired:
                 AddIfPresent(DocField.ValidUntil, docFields);
                 break;
-            case ForgeryType.UnknownHouse:
-            case ForgeryType.RevokedHouse:
-            case ForgeryType.WrongTincture:
-            case ForgeryType.WrongCharge:
-            case ForgeryType.WrongDivision:
-            case ForgeryType.FreshWax:
-                AddIfPresent(DocField.SealHouse, docFields);
+            case ForgeryType.ForeignArms:
+            case ForgeryType.CounterfeitArms:
+                AddIfPresent(DocField.CoatOfArms, docFields);
+                break;
+            case ForgeryType.OldSealOnNewParchment:
+                if (System.Array.IndexOf(docFields, DocField.IssueDate) >= 0)
+                    AddIfPresent(DocField.Seal, docFields);
+                break;
+            case ForgeryType.ForeignSeal:
+            case ForgeryType.CounterfeitSeal:
+            case ForgeryType.DamagedSeal:
+                AddIfPresent(DocField.Seal, docFields);
                 break;
         }
 
@@ -234,6 +260,62 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
 
         forgedField = _fieldBuffer[rng.Next(_fieldBuffer.Count)];
         return true;
+    }
+
+    // A missing or identical sprite must not create an invisible discrepancy.
+    private bool TryForgeMark(ForgeryType type, System.Random rng, ref DocumentHeraldry marks)
+    {
+        var config = GameConfig.HeraldryConfig;
+        if (config == null) return false;
+
+        bool seal = type != ForgeryType.ForeignArms && type != ForgeryType.CounterfeitArms;
+        var id = seal ? marks.SealId : marks.ArmsId;
+        var entry = config.GetEntry(id);
+        var original = seal ? entry.OriginalSeal : entry.OriginalArms;
+        if (original == null) return false;
+
+        switch (type)
+        {
+            case ForgeryType.ForeignArms:
+            case ForgeryType.ForeignSeal:
+                var other = GetForeignCrest(id, original, seal, rng);
+                if (other == CrestId.None) return false;
+                if (seal) marks.SealId = other;
+                else marks.ArmsId = other;
+                return true;
+            case ForgeryType.CounterfeitArms:
+                if (entry.CounterfeitArms == null || entry.CounterfeitArms == original) return false;
+                marks.ArmsVariant = CrestVariant.Counterfeit;
+                return true;
+            case ForgeryType.CounterfeitSeal:
+                if (entry.CounterfeitSeal == null || entry.CounterfeitSeal == original) return false;
+                marks.SealVariant = CrestVariant.Counterfeit;
+                return true;
+            case ForgeryType.OldSealOnNewParchment:
+                marks.SealCondition = SealCondition.OldWax;
+                return true;
+            case ForgeryType.DamagedSeal:
+                marks.SealCondition = SealCondition.Damaged;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private CrestId GetForeignCrest(CrestId original, Sprite image, bool seal, System.Random rng)
+    {
+        var districts = _travelersConfig.Districts;
+        int start = rng.Next(districts.Length);
+        for (int i = 0; i < districts.Length; i++)
+        {
+            var id = districts[(start + i) % districts.Length].CrestId;
+            if (id == original || id == CrestId.None) continue;
+
+            var entry = GameConfig.HeraldryConfig.GetEntry(id);
+            var candidate = seal ? entry.OriginalSeal : entry.OriginalArms;
+            if (candidate != null && candidate != image) return id;
+        }
+        return CrestId.None;
     }
 
     private void AddIfPresent(DocField docField, DocField[] docFields)
@@ -307,21 +389,21 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
         if (travelerEntity.Has<TravelerPassComponent>())
         {
             ref var doc = ref travelerEntity.Get<TravelerPassComponent>();
-            AppendDocument(builder, "TravelPass", doc.DocFields, doc.ForgeryType, doc.ForgedField);
+            AppendDocument(builder, "TravelPass", doc.DocFields, doc.ForgeryType, doc.ForgedField, doc.Heraldry);
         }
         else builder.AppendLine("  TravelPass: MISSING");
 
         if (travelerEntity.Has<BirthRecordComponent>())
         {
             ref var doc = ref travelerEntity.Get<BirthRecordComponent>();
-            AppendDocument(builder, "BirthRecord", doc.DocFields, doc.ForgeryType, doc.ForgedField);
+            AppendDocument(builder, "BirthRecord", doc.DocFields, doc.ForgeryType, doc.ForgedField, doc.Heraldry);
         }
         else builder.AppendLine("  BirthRecord: MISSING");
 
         if (travelerEntity.Has<HealthCertificateComponent>())
         {
             ref var doc = ref travelerEntity.Get<HealthCertificateComponent>();
-            AppendDocument(builder, "HealthCertificate", doc.DocFields, doc.ForgeryType, doc.ForgedField);
+            AppendDocument(builder, "HealthCertificate", doc.DocFields, doc.ForgeryType, doc.ForgedField, doc.Heraldry);
         }
         else builder.AppendLine("  HealthCertificate: MISSING");
 
@@ -329,11 +411,16 @@ public class TravelerGenerationSystem : Injects, IEcsInitSystem, IEcsRunSystem
     }
 
     private void AppendDocument(System.Text.StringBuilder builder, string title, Dictionary<DocField, string> fields,
-                                ForgeryType forgeryType, DocField forgedField)
+                                ForgeryType forgeryType, DocField forgedField, DocumentHeraldry marks)
     {
         builder.AppendLine(forgeryType == ForgeryType.None
             ? $"  {title}: genuine"
             : $"  {title}: FORGED {forgeryType} -> {forgedField}");
+
+        if (marks.ArmsId != CrestId.None)
+            builder.AppendLine($"    Arms: {marks.ArmsId} / {marks.ArmsVariant}");
+        if (marks.SealId != CrestId.None)
+            builder.AppendLine($"    Seal: {marks.SealId} / {marks.SealVariant} / {marks.SealCondition}");
 
         foreach (var pair in fields)
             builder.AppendLine($"    {pair.Key}: {pair.Value}");

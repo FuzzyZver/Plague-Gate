@@ -36,11 +36,21 @@ public struct HealthComponent : IEcsAutoReset<HealthComponent>
     }
 }
 
+public struct DocumentHeraldry
+{
+    public CrestId ArmsId;
+    public CrestVariant ArmsVariant;
+    public CrestId SealId;
+    public CrestVariant SealVariant;
+    public SealCondition SealCondition;
+}
+
 public struct TravelerPassComponent : IEcsAutoReset<TravelerPassComponent>
 {
     public Dictionary<DocField, string> DocFields;
     public ForgeryType ForgeryType;
     public DocField ForgedField;
+    public DocumentHeraldry Heraldry;
     
     public void AutoReset(ref TravelerPassComponent comp)
     {
@@ -56,6 +66,7 @@ public struct BirthRecordComponent : IEcsAutoReset<BirthRecordComponent>
     public Dictionary<DocField, string> DocFields;
     public ForgeryType ForgeryType;
     public DocField ForgedField;
+    public DocumentHeraldry Heraldry;
 
     public void AutoReset(ref BirthRecordComponent comp)
     {
@@ -71,6 +82,7 @@ public struct HealthCertificateComponent : IEcsAutoReset<HealthCertificateCompon
     public Dictionary<DocField, string> DocFields;
     public ForgeryType ForgeryType;
     public DocField ForgedField;
+    public DocumentHeraldry Heraldry;
 
     public void AutoReset(ref HealthCertificateComponent comp)
     {

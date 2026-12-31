@@ -25,6 +25,9 @@ public class EcsInclude : MonoBehaviour
             .Add(new HealthTravelerGenerationSystem())
             .Add(new ManagingTravelersSystem())
             .Add(new MoveCharactersSystem())
+            .Add(new InspectionSelectionSystem())
+            .Add(new DocumentPresentationSystem())
+            .Add(new DocumentDragSystem())
 
             //OneFrame<..
             .OneFrame<TravelerGenerateEvent>()
@@ -33,6 +36,15 @@ public class EcsInclude : MonoBehaviour
             .OneFrame<LeftInputEvent>()
             .OneFrame<RightInputEvent>()
             .OneFrame<ArrivedEvent>()
+            .OneFrame<CompareFieldEvent>()
+            .OneFrame<InspectionClickEvent>()
+            .OneFrame<InspectionEnterEvent>()
+            .OneFrame<InspectionExitEvent>()
+            .OneFrame<AwayTravelerEvent>()
+            .OneFrame<InspectionModeEvent>()
+            .OneFrame<BeginDragDocumentEvent>()
+            .OneFrame<DragDocumentEvent>()
+            .OneFrame<EndDragDocumentEvent>()
 
             .Inject(_world)
             .Inject(_gameConfig)

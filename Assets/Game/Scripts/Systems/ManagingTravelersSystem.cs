@@ -19,7 +19,7 @@ public class ManagingTravelersSystem : Injects, IEcsRunSystem
             }
             foreach (var j in _queuedFlagFilter)
             {
-                if(_queuedFlagFilter.Get1(j).QueueIndex == 1  && _atDeskFlagFilter.GetEntitiesCount() == 0)
+                if(_queuedFlagFilter.Get1(j).QueueIndex == 0 && _atDeskFlagFilter.GetEntitiesCount() == 0)
                 {
                     var travelerEntity = _queuedFlagFilter.GetEntity(j);
                     travelerEntity.Del<QueuedFlag>();

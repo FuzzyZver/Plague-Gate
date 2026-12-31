@@ -8,5 +8,6 @@ public class GameConfig : ScriptableObject
     public TravelersConfig TravelersConfig;
     public DiseasesConfig DiseasesConfig;
     public DocumentsConfig DocumentsConfig;
+    public HeraldryConfig HeraldryConfig;
     public CommonConfig CommonConfig;
 }

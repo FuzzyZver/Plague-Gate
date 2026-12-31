@@ -1,40 +1,36 @@
-// ═══ ГЕРАЛЬДИКА ═══ герб собирается из частей — так подделки рождаются сами
-
-public enum Tincture
+public enum CrestId
 {
-    Or,         // золото
-    Argent,     // серебро
-    Gules,      // червлень
-    Azure,      // лазурь
-    Vert,       // зелень
-    Sable,      // чернь
-    Purpure     // пурпур
+    None = 0,
+    Zakholmovye = 1, // Захолмовье
+    Likholesye = 2, // Лихолесье
+    Sulapkholfast = 3, // Сулапхолфаст
+    Azlealfast = 4, // Азлеалфаст
+    Branse = 5, // Брансе
+    Teplofend = 6, // Теплофенд
+    AplaufastAebrorver = 7, // Аплауфаст-Аеброрвер
+    Bover = 8, // Бовер
+    Aetriamor = 9, // Аетриамор
+    Apetsester = 10, // Апецестер
+    Treim = 11, // Треим
+    Gleim = 12, // Глеим
+    Fledo = 13, // Фледо
+    Atrismont = 14, // Атрисмонт
+    Pleaporiae = 15, // Плеапориае
+    Bloria = 16, // Блориа
+    Ksand = 17, // Ксанд
 }
 
-public enum FieldDivision
+public enum CrestVariant
 {
-    Plain,
-    PerPale,    // рассечённый
-    PerFess,    // пересечённый
-    PerBend,    // скошенный
-    PerChevron, // стропильный
-    Quarterly   // четверочастный
+    Original,
+    Counterfeit
 }
 
-public enum Charge
+public enum SealCondition
 {
-    None,
-    Lion,
-    Eagle,
-    Stag,
-    Boar,
-    Tower,
-    Cross,
-    Key,
-    Sword,
-    Rose,
-    Lily,
-    Wheel
+    Normal,
+    OldWax,
+    Damaged
 }
 
 public enum RegistryStatus

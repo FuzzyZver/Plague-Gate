@@ -24,21 +24,23 @@ public enum DocField
     IssuedBy,
     IssueDate,
     ValidUntil,
-    SealHouse           // id дома в реестре гербов
+    Seal = 12,
+    CoatOfArms = 13
 }
 
 public enum ForgeryType
 {
-    None,
-    ErasedText,         // подчистка — видна под косым светом
-    NameMismatch,       // имя расходится между документами
-    UnknownHouse,       // герба нет в реестре
-    RevokedHouse,       // печать отозвана
-    WrongTincture,      // не тот цвет в гербе
-    WrongCharge,        // не та фигура
-    WrongDivision,      // не то деление щита
-    FreshWax,           // свежий сургуч на старой грамоте
-    WrongDistrict,      // деревня не из этого церковного округа
-    Expired,
-    MissingDocument
+    None = 0,
+    ErasedText = 1,
+    NameMismatch = 2,
+    // Preserve serialized values. The retired house and heraldry rules used 3–8.
+    WrongDistrict = 9,
+    Expired = 10,
+    MissingDocument = 11,
+    ForeignArms = 12,
+    CounterfeitArms = 13,
+    ForeignSeal = 14,
+    CounterfeitSeal = 15,
+    OldSealOnNewParchment = 16,
+    DamagedSeal = 17
 }

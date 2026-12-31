@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 412169ec0de142de951458d8ac1a9cb3, type: 3}
+  m_Name: HeraldryConfig
+  m_EditorClassIdentifier: Assembly-CSharp::HeraldryConfig
+  Entries:
+  - Id: 1
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 2
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 3
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 4
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 5
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 6
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 7
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 8
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 9
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 10
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 11
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 12
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 13
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 14
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 15
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 16
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}
+  - Id: 17
+    OriginalArms: {fileID: 0}
+    CounterfeitArms: {fileID: 0}
+    OriginalSeal: {fileID: 0}
+    CounterfeitSeal: {fileID: 0}

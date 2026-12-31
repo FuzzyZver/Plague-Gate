@@ -8,24 +8,29 @@ public class DocumentsConfig : ScriptableObject
         new DocumentChance
         {
             Type = DocumentType.TravelPass, HaveChance = 0.9f, ForgeryChance = 0.2f,
-            Fields = new[] { DocField.FirstName, DocField.LastName, DocField.Gender, DocField.Occupation,
-                             DocField.Settlement, DocField.Purpose, DocField.IssuedBy, DocField.IssueDate, DocField.ValidUntil }
+            Fields = new[] { DocField.FirstName, DocField.LastName, DocField.BirthYear, DocField.District,
+                             DocField.Settlement, DocField.IssuedBy, DocField.IssueDate, DocField.ValidUntil, DocField.Seal, DocField.CoatOfArms }
         },
         new DocumentChance
         {
             Type = DocumentType.BirthRecord, HaveChance = 0.8f, ForgeryChance = 0.15f,
-            Fields = new[] { DocField.FirstName, DocField.LastName, DocField.Gender, DocField.BirthYear,
-                             DocField.Settlement, DocField.District, DocField.Parish, DocField.IssuedBy }
+            Fields = new[] { DocField.FirstName, DocField.LastName, DocField.BirthYear, DocField.Occupation,
+                             DocField.Settlement, DocField.Parish, DocField.Purpose, DocField.IssueDate }
         },
         new DocumentChance
         {
             Type = DocumentType.HealthCertificate, HaveChance = 0.6f, ForgeryChance = 0.2f,
-            Fields = new[] { DocField.FirstName, DocField.LastName, DocField.Settlement,
-                             DocField.IssuedBy, DocField.IssueDate, DocField.ValidUntil }
+            Fields = new[] { DocField.FirstName, DocField.LastName, DocField.Settlement, DocField.IssueDate,
+                             DocField.ValidUntil, DocField.Seal, DocField.CoatOfArms }
         }
     };
 
-    public ForgeryType[] AllowedForgeries = { ForgeryType.NameMismatch };
+    public ForgeryType[] AllowedForgeries =
+    {
+        ForgeryType.NameMismatch, ForgeryType.ForeignArms, ForgeryType.CounterfeitArms,
+        ForgeryType.ForeignSeal, ForgeryType.CounterfeitSeal,
+        ForgeryType.OldSealOnNewParchment, ForgeryType.DamagedSeal
+    };
     [Header("Dates")]
     public int CurrentYear = 2412;
     public int TravelPassValidYearsMin = 1;

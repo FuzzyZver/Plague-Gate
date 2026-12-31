@@ -18,3 +18,4 @@ MonoBehaviour:
   DiseasesConfig: {fileID: 11400000, guid: 7c685b47b959dcc4d8715b6dbf151f75, type: 2}
   DocumentsConfig: {fileID: 11400000, guid: 2f724539511233e44be5efad8a8332d7, type: 2}
   CommonConfig: {fileID: 11400000, guid: ea2430d0a3b7479ba0d6071556852d63, type: 2}
+  HeraldryConfig: {fileID: 11400000, guid: 69e348b2907343f48d20855d6df27643, type: 2}
